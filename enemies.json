@@ -1,0 +1,25 @@
+{
+  "enemies": [
+    {
+      "id": "slithering_snake",
+      "name": "Slithering Snake",
+      "health": 20,
+      "difficulty": "easy",
+      "attack": 10
+    },
+    {
+      "id": "warrior_worm",
+      "name": "Warrior Worm",
+      "health": 15,
+      "difficulty": "easy",
+      "attack": 15
+    },
+    {
+      "id": "pythons_partisan",
+      "name": "Python's Partisan",
+      "health": 40,
+      "difficulty": "medium",
+      "attack": 20
+    }
+  ]
+}

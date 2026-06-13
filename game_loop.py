@@ -1,5 +1,5 @@
 from functions.combat import Combat
-from functions.enemy import Enemy
+from functions.enemy_collection import EnemyCollection
 from functions.player import Player
 from functions.question_collection import QuestionCollection
 from levels.base_level import Level
@@ -8,29 +8,20 @@ from levels.level2 import Level2
 from levels.level3 import Level3
 from rich import print
 
+
 class Game:
     def __init__(self):
         self.player = Player(name="Player")
         self.question_collection = QuestionCollection()
         self.levels = {}
-        self.enemies = {}
+        self.enemies = EnemyCollection()
         self.current_level = "Intro"
         self.load_levels()
-        self.load_enemies()
 
     def load_levels(self):
-        level_list = [Intro(), Level2(),Level3()]
+        level_list = [Intro(), Level2(), Level3()]
         for level in level_list:
             self.levels[level.name] = level
-
-    def load_enemies(self):
-        enemies_list = [
-            Enemy("SlitheringSnake", 20, "easy", 10),
-            Enemy("WarriorWorm", 15, "easy", 15),
-            Enemy("PythonsPartisan", 40, "medium", 20)
-        ]
-        for enemy in enemies_list:
-            self.enemies[enemy.name] = enemy
 
     def start(self):
         # TODO input validation
@@ -57,9 +48,9 @@ class Game:
         if choice["combat"]:
             enemy_list = []
             for e in choice["enemies"]:
-                name = e["name"]
+                enemy_id = e["id"]
                 wave_count = e["waves"]
-                enemy = self.enemies[name]
+                enemy = self.enemies.get(enemy_id)
                 enemy.waves = wave_count
                 enemy.max_waves = wave_count
                 enemy_list.append(enemy)
