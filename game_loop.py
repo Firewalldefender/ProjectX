@@ -2,32 +2,24 @@ from functions.combat import Combat
 from functions.enemy import Enemy
 from functions.player import Player
 from functions.question_collection import QuestionCollection
-from levels.base_level import Level
-from levels.level1 import Intro
-from levels.level2 import Level2
-from levels.level3 import Level3
+from levels.level_collection import LevelCollection
 from rich import print
+
 
 class Game:
     def __init__(self):
         self.player = Player(name="Player")
         self.question_collection = QuestionCollection()
-        self.levels = {}
+        self.levels = LevelCollection()
         self.enemies = {}
-        self.current_level = "Intro"
-        self.load_levels()
+        self.current_level = "intro"
         self.load_enemies()
-
-    def load_levels(self):
-        level_list = [Intro(), Level2(),Level3()]
-        for level in level_list:
-            self.levels[level.name] = level
 
     def load_enemies(self):
         enemies_list = [
             Enemy("SlitheringSnake", 20, "easy", 10),
             Enemy("WarriorWorm", 15, "easy", 15),
-            Enemy("PythonsPartisan", 40, "medium", 20)
+            Enemy("PythonsPartisan", 40, "medium", 20),
         ]
         for enemy in enemies_list:
             self.enemies[enemy.name] = enemy
@@ -44,8 +36,8 @@ class Game:
             print("[red]YOU DIED")
             # TODO restart
 
-    def run_level(self, level: Level):
-        level = self.levels[level]
+    def run_level(self, level_id: str):
+        level = self.levels.get(level_id)
         level.display()
         for i, c in enumerate(level.choices):
             print(f"{i + 1} {c['text']}", end="\t")

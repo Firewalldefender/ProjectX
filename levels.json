@@ -1,0 +1,57 @@
+{
+  "levels": [
+    {
+      "id": "intro",
+      "name": "Deepest Dungeon Stall",
+      "description": "[red]You wake up in a deep dark cell under the palace of King  Python. He threw you in the dungeon because you mocked the Python language. Your mission is to escape, but beware dangers await you everywhere ![/red]",
+      "choices": [
+        {
+          "text": "Leave the cell",
+          "next": "level2",
+          "combat": true,
+          "enemies": [{ "name": "SlitheringSnake", "waves": 1 }],
+          "message": "You step out of the cell"
+        }
+      ]
+    },
+    {
+      "id": "level2",
+      "name": "The Coldblooded Hatchery",
+      "description": "You finally made it out of the dark cell. You look around in a dim light and cold environment. As you go forward, you notice eggshells. Welcome in the 'The Coldblooded Hatchery'. By mistake, you step on an egg and a big snake appears.",
+      "choices": [
+        {
+          "text": "Hide from it",
+          "next": "level3",
+          "combat": true,
+          "enemies": [
+            { "name": "SlitheringSnake", "waves": 1 },
+            { "name": "WarriorWorm", "waves": 1 },
+            { "name": "SlitheringSnake", "waves": 1 }
+          ],
+          "message": "You hid from the PythonsPartisan, but smaller snakes appeared. You killed them succesfully!"
+        },
+        {
+          "text": "Fight it",
+          "next": "level3",
+          "combat": true,
+          "enemies": [{ "name": "PythonsPartisan", "waves": 1 }],
+          "message": "You took the chance and killed the PythonsPartisan."
+        }
+      ]
+    },
+    {
+      "id": "level3",
+      "name": "The Poisonous Pathways",
+      "description": "The hatchery stays behind, but the danger only comes closer. With a pungent smell in the air and statues of cobras, you know you've reached 'The Poisonous Pathways'.",
+      "choices": [
+        {
+          "text": "The Poisonous Pathways",
+          "next": "victory",
+          "combat": true,
+          "enemies": [{ "name": "PythonsPartisan", "waves": 1 }],
+          "message": "You venture on"
+        }
+      ]
+    }
+  ]
+}
