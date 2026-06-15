@@ -8,6 +8,7 @@ from levels.level2 import Level2
 from levels.level3 import Level3
 from rich import print
 
+
 class Game:
     def __init__(self):
         self.player = Player(name="Player")
@@ -19,7 +20,7 @@ class Game:
         self.load_enemies()
 
     def load_levels(self):
-        level_list = [Intro(), Level2(),Level3()]
+        level_list = [Intro(), Level2(), Level3()]
         for level in level_list:
             self.levels[level.name] = level
 
@@ -27,7 +28,9 @@ class Game:
         enemies_list = [
             Enemy("SlitheringSnake", 20, "easy", 10),
             Enemy("WarriorWorm", 15, "easy", 15),
-            Enemy("PythonsPartisan", 40, "medium", 20)
+            Enemy("CreepingCobra", 40, "medium", 20),
+            Enemy("PyroPython", 50, "medium", 25),
+            Enemy("KingPythonsGuard", 100, "hard", 25),
         ]
         for enemy in enemies_list:
             self.enemies[enemy.name] = enemy
