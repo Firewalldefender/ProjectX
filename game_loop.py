@@ -1,3 +1,6 @@
+from rich.console import Console
+from rich.layout import Layout
+
 from functions.combat import Combat
 from functions.enemy import Enemy
 from functions.player import Player
@@ -7,6 +10,9 @@ from levels.level1 import Intro
 from levels.level2 import Level2
 from levels.level3 import Level3
 from rich import print
+
+console = Console()
+
 
 class Game:
     def __init__(self):
@@ -19,7 +25,7 @@ class Game:
         self.load_enemies()
 
     def load_levels(self):
-        level_list = [Intro(), Level2(),Level3()]
+        level_list = [Intro(), Level2(), Level3()]
         for level in level_list:
             self.levels[level.name] = level
 
@@ -27,7 +33,7 @@ class Game:
         enemies_list = [
             Enemy("SlitheringSnake", 20, "easy", 10),
             Enemy("WarriorWorm", 15, "easy", 15),
-            Enemy("PythonsPartisan", 40, "medium", 20)
+            Enemy("PythonsPartisan", 40, "medium", 20),
         ]
         for enemy in enemies_list:
             self.enemies[enemy.name] = enemy
@@ -46,9 +52,20 @@ class Game:
 
     def run_level(self, level: Level):
         level = self.levels[level]
-        level.display()
+        layout = Layout()
+        layout.split(
+            Layout(
+                " ", name="margin", size=2
+            ),  # without margin top border gets cut off
+            Layout(name="story_text", ratio=2),
+            Layout(name="choices", ratio=1),
+        )
+        layout["story_text"].update("Story text")
+        choices_string = ""
         for i, c in enumerate(level.choices):
-            print(f"{i + 1} {c['text']}", end="\t")
+            choices_string += f"{i + 1} {c['text']}"
+        layout["choices"].update(choices_string)
+        console.print(layout)
         # TODO input validation
         print()
         player_choice = int(input("Your choice: ")) - 1
