@@ -1,5 +1,6 @@
 class Enemy:
-    def __init__(self, name, health, difficulty, attack):
+    def __init__(self, id, name, health, difficulty, attack):
+        self.id = id
         self.name = name
         self.health = health
         self.max_health = health

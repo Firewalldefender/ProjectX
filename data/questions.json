@@ -1,0 +1,409 @@
+{
+  "questions": [
+    {
+      "id": 1,
+      "category": "variables/data_types/control_flow/functions",
+      "difficulty": "easy/medium/hard",
+      "question": "The question",
+      "options": ["A", "B", "C", "D"],
+      "answer": 1,
+      "explanation": "short explanation maybe?"
+    },
+    {
+      "id": 2,
+      "category": "data_types",
+      "difficulty": "easy",
+      "question": "Which of the following data types in Python is immutable?",
+      "options": ["list", "dictionary", "tuple", "set"],
+      "answer": 2,
+      "explanation": "A tuple is an immutable sequence type in Python, meaning its elements cannot be changed, added, or removed once created. Lists, dictionaries, and sets are mutable."
+    },
+    {
+      "id": 3,
+      "category": "control_flow",
+      "difficulty": "medium",
+      "question": "How many times will the word 'Hello' be printed?\n\ni = 0\nwhile i < 3:\n    print('Hello')\n    i += 1",
+      "options": ["2", "3", "4", "An infinite number of times"],
+      "answer": 1,
+      "explanation": "The loop starts with i = 0. It prints 'Hello' and increments i to 1, then prints again and increments to 2, and prints a third time and increments to 3. At i = 3, the condition 3 < 3 becomes False, and the loop terminates."
+    },
+    {
+      "id": 4,
+      "category": "computer_science",
+      "difficulty": "easy",
+      "question": "Python is an example of: ",
+      "options": ["a machine language", "a high-level programming language", "a natural language", "a low-level programming language"],
+      "answer": 1,
+      "explanation": "Python is a high-level programming language: It's easy for humans to read and understand, and it can be used across a wide range of applications"
+    },
+    {
+      "id": 5,
+      "category": "variables",
+      "difficulty": "easy",
+      "question": "Which of the following is a valid variable name in Python?",
+      "options": ["2my_var", "my-var", "my_var", "my$var"],
+      "answer": 2,
+      "explanation": "Variable names in Python must start with a letter or an underscore, and can only contain alphanumeric characters and underscores (A-z, 0-9, and _). They cannot start with a number or contain hyphens or symbols."
+    },
+    {
+      "id": 6,
+      "category": "data_types",
+      "difficulty": "easy",
+      "question": "What is the correct way to create a list in Python?",
+      "options": ["my_list = (1, 2, 3)", "my_list = [1, 2, 3]", "my_list = {1, 2, 3}", "my_list = <1, 2, 3>"],
+      "answer": 1,
+      "explanation": "In Python, lists are created using square brackets `[]`. Parentheses `()` are used for tuples, and curly braces `{}` are used for dictionaries or sets."
+    },
+    {
+      "id": 7,
+      "category": "control_flow",
+      "difficulty": "easy",
+      "question": "Which keyword is used to add an alternative condition if the initial 'if' condition is False?",
+      "options": ["else if", "elseif", "elif", "otherwise"],
+      "answer": 2,
+      "explanation": "Python uses the `elif` keyword, which is short for 'else if', to check for multiple alternative conditions after an initial `if` statement."
+    },
+    {
+      "id": 8,
+      "category": "functions",
+      "difficulty": "easy",
+      "question": "Which keyword is used to define a function in Python?",
+      "options": ["function", "def", "func", "define"],
+      "answer": 1,
+      "explanation": "The `def` keyword is used to define a user-defined function in Python, followed by the function name and parentheses."
+    },
+    {
+      "id": 9,
+      "category": "variables",
+      "difficulty": "easy",
+      "question": "What will be the output of: print(type(10.5))",
+      "options": ["<class 'int'>", "<class 'float'>", "<class 'str'>", "<class 'bool'>"],
+      "answer": 1,
+      "explanation": "In Python, numbers with a decimal point are represented by the `float` data type. Integers are represented by `int`."
+    },
+    {
+      "id": 10,
+      "category": "control_flow",
+      "difficulty": "easy",
+      "question": "Which operator is used to check if two values are equal?",
+      "options": ["=", "==", "===", "!="],
+      "answer": 1,
+      "explanation": "The `==` operator is the equality operator in Python. The `=` operator is for assignment, and `!=` is for inequality."
+    },
+    {
+      "id": 11,
+      "category": "data_types",
+      "difficulty": "easy",
+      "question": "How do you access the first element of a list named 'my_list'?",
+      "options": ["my_list[1]", "my_list[0]", "my_list.first()", "my_list.get(0)"],
+      "answer": 1,
+      "explanation": "Python lists use zero-based indexing, meaning the first element is located at index `0`."
+    },
+    {
+      "id": 12,
+      "category": "functions",
+      "difficulty": "easy",
+      "question": "What keyword is used to return a value from a function?",
+      "options": ["send", "output", "give", "return"],
+      "answer": 3,
+      "explanation": "The `return` keyword is used to exit a function and pass a specific value back to the caller."
+    },
+    {
+      "id": 13,
+      "category": "variables",
+      "difficulty": "easy",
+      "question": "What is the result of '5' + '5' in Python?",
+      "options": ["10", "55", "Error", "5 5"],
+      "answer": 1,
+      "explanation": "When the `+` operator is used with two strings, it performs concatenation, joining them together instead of performing mathematical addition."
+    },
+    {
+      "id": 14,
+      "category": "data_types",
+      "difficulty": "easy",
+      "question": "Which function is used to convert a value into a string?",
+      "options": ["string()", "str()", "to_str()", "convert_str()"],
+      "answer": 1,
+      "explanation": "The built-in `str()` function converts the specified value into a string data type."
+    },
+    {
+      "id": 15,
+      "category": "control_flow",
+      "difficulty": "easy",
+      "question": "What is the output of the following code?\n\nis_married = False\nif is_married:\n    print('A')\nelse:\n    print('B')",
+      "options": ["A", "B", "Nothing", "Error"],
+      "answer": 1,
+      "explanation": "Since the condition in the `if` statement evaluates to `False`, the code block under the `if` is skipped and the code block under the `else` statement is executed, printing 'B'."
+    },
+    {
+      "id": 16,
+      "category": "variables",
+      "difficulty": "easy",
+      "question": "How do you insert comments in Python code?",
+      "options": ["// This is a comment", "# This is a comment", "/* This is a comment */", ""],
+      "answer": 1,
+      "explanation": "Python uses the hash character `#` to start a single-line comment. Everything after the `#` on that line is ignored by the interpreter."
+    },
+    {
+      "id": 17,
+      "category": "data_types",
+      "difficulty": "easy",
+      "question": "Which of the following collection types does NOT allow duplicate elements?",
+      "options": ["list", "tuple", "set", "array"],
+      "answer": 2,
+      "explanation": "A `set` in Python is an unordered collection of unique elements, meaning it automatically discards any duplicate values."
+    },
+    {
+      "id": 18,
+      "category": "functions",
+      "difficulty": "medium",
+      "question": "What will be the output of this code?\n\ndef greet():\n    print('Hi')\n\ngreet()",
+      "options": ["Error", "Nothing", "Hi", "greet"],
+      "answer": 2,
+      "explanation": "The code defines a function named `greet` that prints 'Hi', and then immediately calls it on the final line, resulting in 'Hi' being printed."
+    },
+    {
+      "id": 19,
+      "category": "control_flow",
+      "difficulty": "medium",
+      "question": "Which of the following is used to loop through a sequence of numbers over a specific range?",
+      "options": ["for i in range(5):", "while range(5):", "loop 5 times:", "repeat(5):"],
+      "answer": 0,
+      "explanation": "The `for i in range(5):` loop is the standard Pythonic way to iterate over a sequence of numbers (from 0 up to 4 in this case)."
+    },
+    {
+      "id": 20,
+      "category": "variables",
+      "difficulty": "medium",
+      "question": "What is the correct way to assign the value 10 to a variable named 'x'?",
+      "options": ["x = \"10\"", "10 = x", "x = 10", "x == 10"],
+      "answer": 2,
+      "explanation": "In Python, assignment is done using a single equals sign `=`, with the variable name on the left and the value on the right."
+    },
+    {
+      "id": 21,
+      "category": "data_types",
+      "difficulty": "medium",
+      "question": "What is the output of the following code?\n\nlst = [1, 2, 3, 4, 5]\nprint(lst[1:4])",
+      "options": ["[1, 2, 3]", "[2, 3, 4]", "[2, 3, 4, 5]", "[1, 2, 3, 4]"],
+      "answer": 1,
+      "explanation": "Python list slicing is inclusive of the start index and exclusive of the end index. `lst[1:4]` starts at index 1 (value 2) and goes up to, but does not include, index 4 (value 5), resulting in `[2, 3, 4]`."
+    },
+    {
+      "id": 22,
+      "category": "control_flow",
+      "difficulty": "medium",
+      "question": "What will be the output of this code execution?\n\nfor i in range(1, 5):\n    if i == 3:\n        break\n    print(i, end='')",
+      "options": ["12", "123", "124", "1234"],
+      "answer": 0,
+      "explanation": "The loop iterates through 1, 2, 3, and 4. It prints 1, then 2. When `i` becomes 3, the `break` statement is triggered, which immediately terminates the loop entirely."
+    },
+    {
+      "id": 23,
+      "category": "functions",
+      "difficulty": "medium",
+      "question": "What does the following function return?\n\ndef func(x, y=[]):\n    y.append(x)\n    return y\n\nprint(func(1))\nprint(func(2))",
+      "options": ["[1] and [2]", "[1] and [1, 2]", "[1, 2] and [1, 2]", "Error"],
+      "answer": 1,
+      "explanation": "In Python, default arguments are evaluated only once when the function is defined. Because a list is mutable, the same list instance `y` is reused across consecutive function calls if an alternate list isn't provided."
+    },
+    {
+      "id": 24,
+      "category": "data_types",
+      "difficulty": "medium",
+      "question": "Which of the following expressions creates a set containing the elements 1, 2, and 3?",
+      "options": ["{[1, 2, 3]}", "{1, 2, 3}", "set(1, 2, 3)", "{1: 'one', 2: 'two', 3: 'three'}"],
+      "answer": 1,
+      "explanation": "Curly braces containing comma-separated values `{1, 2, 3}` create a set. Passing an array directly to curly braces is invalid, `set()` requires an iterable like a list, and key-value pairs create a dictionary."
+    },
+    {
+      "id": 25,
+      "category": "variables",
+      "difficulty": "medium",
+      "question": "What will be the values of x and y after running this line?\nx, y = 10, 20\nx, y = y, x",
+      "options": ["x=10, y=10", "x=20, y=20", "x=10, y=20", "x=20, y=10"],
+      "answer": 3,
+      "explanation": "Python evaluates the entire right-hand side `y, x` first (creating a temporary tuple of `(20, 10)`), and then unpacks it into the left-hand variables, successfully swapping their values."
+    },
+    {
+      "id": 26,
+      "category": "functions",
+      "difficulty": "medium",
+      "question": "What is the primary purpose of the `*args` parameter inside a function definition?",
+      "options": ["To allow the function to accept keyword arguments", "To pass a pointer to a variable", "To allow the function to accept a variable number of positional arguments", "To return multiple values from a function"],
+      "answer": 2,
+      "explanation": "The `*args` parameter allows a function to accept any number of positional arguments, which are gathered up into a single tuple inside the function body."
+    },
+    {
+      "id": 27,
+      "category": "data_types",
+      "difficulty": "medium",
+      "question": "What will be the output of the following code snippet?\n\nd = {'a': 1, 'b': 2}\nprint(d.get('c', 3))",
+      "options": ["None", "Error", "3", "KeyError"],
+      "answer": 2,
+      "explanation": "The `.get()` method retrieves the value for a key if it exists in the dictionary. If the key is not found, it returns the default value provided as the second argument (in this case, 3)."
+    },
+    {
+      "id": 28,
+      "category": "control_flow",
+      "difficulty": "medium",
+      "question": "What happens when you execute the following list comprehension?\n\nnums = [1, 2, 3, 4]\nevens = [x for x in nums if x % 2 == 0]\nprint(evens)",
+      "options": ["[1, 3]", "[2, 4]", "[True, False, True, False]", "[0, 0]"],
+      "answer": 1,
+      "explanation": "This list comprehension loops through `nums` and filters elements using the condition `if x % 2 == 0`. Only numbers divisible by 2 (`2` and `4`) are added to the new list."
+    },
+    {
+      "id": 29,
+      "category": "variables",
+      "difficulty": "medium",
+      "question": "What is the behavior of the global keyword inside a Python function?",
+      "options": ["It makes a local variable accessible to other specific functions", "It declares that a variable inside the function belongs to the global scope", "It secures the variable from being modified", "It converts a string variable into an integer globally"],
+      "answer": 1,
+      "explanation": "The `global` keyword allows you to modify a variable outside of the current function's local scope, directly interacting with the variable defined at the top-level script level."
+    },
+    {
+      "id": 30,
+      "category": "functions",
+      "difficulty": "medium",
+      "question": "What is a lambda function in Python?",
+      "options": ["A function that loads external system modules", "An anonymous, single-expression function", "A high-security, encrypted recursive block", "A built-in mathematical function for square roots"],
+      "answer": 1,
+      "explanation": "A lambda function is a small, anonymous function defined without a name using the `lambda` keyword. It can take any number of arguments but can only have a single expression."
+    },
+    {
+      "id": 31,
+      "category": "data_types",
+      "difficulty": "medium",
+      "question": "What is the output of the following code?\n\nx = [1, 2, 3]\ny = x\ny.append(4)\nprint(x)",
+      "options": ["[1, 2, 3]", "[1, 2, 3, 4]", "Error", "[4]"],
+      "answer": 1,
+      "explanation": "In Python, assigning a list to a new variable (`y = x`) creates a reference to the same list object in memory, not a copy. Therefore, modifying `y` also modifies `x`."
+    },
+    {
+      "id": 32,
+      "category": "control_flow",
+      "difficulty": "medium",
+      "question": "What will be printed by this code snippet?\n\ncount = 0\nwhile count < 3:\n    count += 1\nelse:\n    print('Loop completed')",
+      "options": ["Nothing", "Loop completed", "0\n1\n2\nLoop completed", "Error"],
+      "answer": 1,
+      "explanation": "A Python `while` loop can have an `else` block. The `else` block executes when the loop condition becomes False, provided the loop wasn't terminated by a `break` statement."
+    },
+    {
+      "id": 33,
+      "category": "functions",
+      "difficulty": "medium",
+      "question": "What is the output of the following code?\n\ndef outer():\n    x = 'local'\n    def inner():\n        nonlocal x\n        x = 'nonlocal'\n    inner()\n    print(x)\n\nouter()",
+      "options": ["local", "nonlocal", "Error", "None"],
+      "answer": 1,
+      "explanation": "The `nonlocal` keyword allows the inner function to modify the variable `x` defined in the nearest enclosing (outer) scope that is not global. Thus, `x` becomes 'nonlocal'."
+    },
+    {
+      "id": 34,
+      "category": "data_types",
+      "difficulty": "medium",
+      "question": "Which of the following methods can be used to combine two dictionaries in Python 3.9+ using a single operator?",
+      "options": ["dict1 + dict2", "dict1 .extend(dict2)", "dict1 | dict2", "dict1 && dict2"],
+      "answer": 2,
+      "explanation": "Starting in Python 3.9, the merge operator `|` can be used to merge two dictionaries together into a new dictionary."
+    },
+    {
+      "id": 35,
+      "category": "control_flow",
+      "difficulty": "medium",
+      "question": "What does the `continue` keyword do inside a loop?",
+      "options": ["Terminates the entire loop completely", "Skips the current iteration and moves to the next one", "Restarts the loop from the very first element", "Exits the current function"],
+      "answer": 1,
+      "explanation": "The `continue` statement rejects all the remaining statements in the current iteration of the loop and moves the control back to the top of the loop for the next iteration."
+    },
+    {
+      "id": 36,
+      "category": "functions",
+      "difficulty": "hard",
+      "question": "What is a Python decorator?",
+      "options": ["A tool to generate documentation", "A function that modifies the behavior of another function", "A syntax for creating classes", "A method to delete variables from memory"],
+      "answer": 1,
+      "explanation": "A decorator is a design pattern that allows you to wrap another function to extend its behavior without permanently modifying the wrapped function's source code."
+    },
+    {
+      "id": 37,
+      "category": "data_types",
+      "difficulty": "hard",
+      "question": "What is the result of the following generator expression?\n\ngen = (x**2 for x in range(3))\nprint(list(gen))\nprint(list(gen))",
+      "options": ["[0, 1, 4] and [0, 1, 4]", "[0, 1, 4] and []", "Error", "None"],
+      "answer": 1,
+      "explanation": "Generator objects in Python are iterators that can only be traversed once. After the first `list(gen)` call exhausts the generator, the second call returns an empty list."
+    },
+    {
+      "id": 38,
+      "category": "functions",
+      "difficulty": "hard",
+      "question": "What does the `yield` keyword do in a function?",
+      "options": ["Exits the function immediately", "Returns a value and pauses the function state", "Converts the function into a class", "Deletes all local variables"],
+      "answer": 1,
+      "explanation": "Using `yield` turns a function into a generator. It returns a value to the caller but maintains the function's local state, allowing it to resume exactly where it left off."
+    },
+    {
+      "id": 39,
+      "category": "data_types",
+      "difficulty": "hard",
+      "question": "Why is it dangerous to use a mutable object as a default argument in a function?",
+      "options": ["It will cause a syntax error", "It is stored in the function's memory once and reused across all calls", "It makes the function run slower", "It is illegal in Python"],
+      "answer": 1,
+      "explanation": "Default arguments are evaluated at the time the function is defined. If you use a mutable object (like a list), that specific instance is shared by every subsequent call that doesn't provide a replacement."
+    },
+    {
+      "id": 40,
+      "category": "functions",
+      "difficulty": "hard",
+      "question": "What is the purpose of `*args` and `**kwargs` in function signatures?",
+      "options": ["To define global variables", "To pass a variable number of positional and keyword arguments", "To perform mathematical power operations", "To encrypt the function parameters"],
+      "answer": 1,
+      "explanation": "`*args` collects extra positional arguments into a tuple, while `**kwargs` collects extra keyword arguments into a dictionary."
+    },
+    {
+      "id": 41,
+      "category": "control_flow",
+      "difficulty": "hard",
+      "question": "What happens when an exception is raised inside a 'try...finally' block?",
+      "options": ["The finally block is skipped", "The program crashes immediately", "The finally block executes before the exception propagates", "The exception is ignored"],
+      "answer": 2,
+      "explanation": "The `finally` block is guaranteed to execute regardless of whether an exception occurred, making it perfect for cleanup tasks like closing files or network connections."
+    },
+    {
+      "id": 42,
+      "category": "data_types",
+      "difficulty": "hard",
+      "question": "Which of the following is NOT true about a Python tuple?",
+      "options": ["It is immutable", "It can contain mutable objects like lists", "It supports slicing", "It can be modified after creation"],
+      "answer": 3,
+      "explanation": "Tuples are immutable, meaning you cannot add, remove, or change elements once created. Note: If a tuple contains a mutable object (like a list), that specific object *inside* the tuple can still be modified."
+    },
+    {
+      "id": 43,
+      "category": "functions",
+      "difficulty": "hard",
+      "question": "What is 'monkey patching' in Python?",
+      "options": ["An error that occurs during runtime", "Adding a new function to a class or module at runtime", "A security feature", "A way to optimize code speed"],
+      "answer": 1,
+      "explanation": "Monkey patching is the practice of dynamically modifying the behavior of a class or module at runtime by changing or adding methods to it."
+    },
+    {
+      "id": 44,
+      "category": "control_flow",
+      "difficulty": "hard",
+      "question": "What is the difference between `is` and `==`?",
+      "options": ["There is no difference", "`is` checks for object identity, `==` checks for value equality", "`is` is for numbers, `==` is for strings", "Both check object identity"],
+      "answer": 1,
+      "explanation": "`==` compares the values of two objects, while `is` checks whether two variables point to the exact same object in memory."
+    },
+    {
+      "id": 45,
+      "category": "data_types",
+      "difficulty": "hard",
+      "question": "What will `set([1, 2, 2, 3])` return?",
+      "options": ["[1, 2, 3]", "{1, 2, 3}", "{1, 2, 2, 3}", "Error"],
+      "answer": 1,
+      "explanation": "Converting a list to a set automatically removes all duplicate values and returns a set object containing unique elements."
+    }
+  ]
+}
