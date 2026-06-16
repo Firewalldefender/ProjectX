@@ -8,7 +8,7 @@ class EnemyCollection:
         self.enemies = self.load_enemies()
 
     def load_enemies(self):
-        with open("enemies.json", "r") as file:
+        with open("data/enemies.json", "r") as file:
             data = json.load(file)
         enemies = {}
         for e in data["enemies"]:

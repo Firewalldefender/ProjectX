@@ -1,5 +1,5 @@
 import json
-from levels.level import Level
+from functions.level import Level
 
 
 class LevelCollection:
@@ -7,7 +7,7 @@ class LevelCollection:
         self.levels = self.load_levels()
 
     def load_levels(self):
-        with open("levels.json", "r") as file:
+        with open("data/levels.json", "r") as file:
             data = json.load(file)
         levels = []
         for lvl in data["levels"]:

@@ -2,7 +2,7 @@ from functions.combat import Combat
 from functions.enemy_collection import EnemyCollection
 from functions.player import Player
 from functions.question_collection import QuestionCollection
-from levels.level_collection import LevelCollection
+from functions.level_collection import LevelCollection
 from rich import print
 
 

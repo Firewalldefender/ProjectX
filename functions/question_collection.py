@@ -9,7 +9,7 @@ class QuestionCollection:
         self.used_questions = set()
 
     def load_questions(self):
-        with open("questions.json", "r") as file:
+        with open("data/questions.json", "r") as file:
             data = json.load(file)
         questions = []
         for q in data["questions"]:
