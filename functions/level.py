@@ -9,4 +9,4 @@ class Level:
         self.choices = choices
 
     def display(self):
-        print(self.description)
+        return self.description
