@@ -81,8 +81,11 @@ class Combat:
             )
 
             # Create line for each enemy
+            enemy_name = f"  [bold white]{enemy.name}[/bold white]\n"
+            if enemy.waves > 1:
+                enemy_name = f"  [bold white]{enemy.waves}x[/bold white]" + enemy_name
             lines.append(
-                f"  [bold white]{enemy.name}[/bold white]\n"
+                f"{enemy_name}"
                 f"  HP: {bar}\n"
                 f"  [dim]{enemy.health}/{enemy.max_health}[/dim]\n"
                 f"  Attack: {enemy.attack}"
