@@ -19,6 +19,4 @@ class Level3(Level):
         ]
 
     def display(self):
-        print(
-            "The hatchery stays behind, but the danger only comes closer. With a pungent smell in the air and statues of cobras, you know you've reached 'The Poisonous Pathways'."
-        )
+        return "The hatchery stays behind, but the danger only comes closer. With a pungent smell in the air and statues of cobras, you know you've reached 'The Poisonous Pathways'."

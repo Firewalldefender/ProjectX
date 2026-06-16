@@ -60,7 +60,7 @@ class Game:
             Layout(name="story_text", ratio=2),
             Layout(name="choices", ratio=1),
         )
-        layout["story_text"].update("Story text")
+        layout["story_text"].update(level.display())
         choices_string = ""
         for i, c in enumerate(level.choices):
             choices_string += f"{i + 1} {c['text']}"

@@ -19,6 +19,4 @@ class Intro(Level):
         ]
 
     def display(self):
-        print(
-            "[red]You wake up in a deep dark cell under the palace of King  Python. He threw you in the dungeon because you mocked the Python language. Your mission is to escape, but beware dangers await you everywhere !"
-        )
+        return "[red]You wake up in a deep dark cell under the palace of King  Python. He threw you in the dungeon because you mocked the Python language. Your mission is to escape, but beware dangers await you everywhere !"
