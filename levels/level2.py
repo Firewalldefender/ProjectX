@@ -10,23 +10,23 @@ class Level2(Level):
 
         self.choices = [
             {
-                "text": "Hide from it", 
+                "text": "Hide from it\n",
                 "next": "level3",
                 "combat": True,
                 "enemies": [
                     {"name": "SlitheringSnake", "waves": 1},
                     {"name": "WarriorWorm", "waves": 1},
-                    {"name": "SlitheringSnake", "waves": 1}
+                    {"name": "SlitheringSnake", "waves": 1},
                 ],
-                "message": "You hid from the PythonsPartisan, but smaller snakes appeared. You killed them succesfully!",
+                "message": "You hid from the CreepingCobra, but smaller snakes appeared. You killed them succesfully!",
             },
             {
                 "text": "Fight it",
                 "next": "level3",
                 "combat": True,
-                "enemies": [{"name": "PythonsPartisan", "waves": 1}],
-                "message": "You took the chance and killed the PythonsPartisan.",
-            }
+                "enemies": [{"name": "CreepingCobra", "waves": 1}],
+                "message": "You took the chance and killed the CreepingCobra.",
+            },
         ]
 
     def display(self):
