@@ -1,0 +1,39 @@
+{
+  "enemies": [
+    {
+      "id": "slithering_snake",
+      "name": "Slithering Snake",
+      "health": 20,
+      "difficulty": "easy",
+      "attack": 10
+    },
+    {
+      "id": "warrior_worm",
+      "name": "Warrior Worm",
+      "health": 15,
+      "difficulty": "easy",
+      "attack": 15
+    },
+    {
+      "id": "creeping_cobra",
+      "name": "Creeping Cobra",
+      "health": 40,
+      "difficulty": "medium",
+      "attack": 20
+    },
+    {
+      "id": "pyro_python",
+      "name": "Pyro Python",
+      "health": 50,
+      "difficulty": "medium",
+      "attack": 25
+    },
+    {
+      "id": "king_pythons_guard",
+      "name": "King Python's Guard",
+      "health": 100,
+      "difficulty": "hard",
+      "attack": 25
+    }
+  ]
+}

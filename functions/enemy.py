@@ -1,5 +1,6 @@
 class Enemy:
-    def __init__(self, name, health, difficulty, attack):
+    def __init__(self, id, name, health, difficulty, attack):
+        self.id = id
         self.name = name
         self.health = health
         self.max_health = health
@@ -12,6 +13,8 @@ class Enemy:
         self.health = max(0, self.health - damage)
         if self.health == 0 and self.waves > 0:
             self.waves -= 1
+            if self.waves > 0:
+                self.health = self.max_health
 
     def is_active(self):
         return self.health > 0 or self.waves > 0
