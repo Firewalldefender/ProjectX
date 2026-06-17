@@ -3,7 +3,7 @@
     {
       "id": "intro",
       "name": "Deepest Dungeon Stall",
-      "description": "[red]You wake up in a deep dark cell under the palace of King  Python. He threw you in the dungeon because you mocked the Python language. Your mission is to escape, but beware dangers await you everywhere ![/red]",
+      "description": "You wake up in a deep dark cell under the palace of King  Python. He threw you in the dungeon because you mocked the Python language. Your mission is to escape, but beware dangers await you everywhere !",
       "choices": [
         {
           "text": "Leave the cell",

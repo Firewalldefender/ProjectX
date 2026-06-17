@@ -48,8 +48,7 @@ class Combat:
         return Panel(
             f"  [bold white]{player.name}[/bold white]\n\n"
             f"  HP: {bar}\n"
-            f"  [dim]{player.health}/{player.max_health}[/dim]\n\n"
-            f"  Attack: {player.attack}",
+            f"  [dim]{player.health}/{player.max_health}[/dim]\n\n",
             title="[bold green]Player[/bold green]",
             border_style="green",
             padding=(1, 2),
