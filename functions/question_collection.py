@@ -30,6 +30,10 @@ class QuestionCollection:
             for q in self.questions
             if q.id not in self.used_questions and q.difficulty == difficulty
         ]
+        if not filtered_questions:
+            self.used_questions.clear()
+            return self.get_question(difficulty)
+
         return random.choice(filtered_questions)
 
     def mark_used(self, id):

@@ -117,6 +117,8 @@ class Game:
             self.current_level = "intro"
             self.player.heal(100)
             self.question_collection.used_questions = set()
+            time.sleep(3)
+            console.clear()
             self.start()
 
     def run_level(self, level_id: str):

@@ -17,7 +17,7 @@
     {
       "id": "level2",
       "name": "The Coldblooded Hatchery",
-      "description": "You finally made it out of the dark cell. You look around in a dim light and cold environment. As you go forward, you notice eggshells. Welcome in [green]The Coldblooded Hatchery[/green]. By mistake, you step on an egg and a big snake appears.",
+      "description": "You finally made it out of the dark cell. You look around in a dim lit and cold environment. As you go forward, you notice eggshells. Welcome in [green]The Coldblooded Hatchery[/green]. By mistake, you step on an egg and a big snake appears.",
       "choices": [
         {
           "text": "Hide from it",
@@ -56,7 +56,7 @@
         },
         {
           "text": "The second entrance is a big archway with no door. You hear a mysterious noise...",
-          "next": "level4",
+          "next": "defeat",
           "combat": false,
           "enemies": [],
           "message": "You took the second entrance, it was a trap..."
@@ -82,7 +82,10 @@
           "text": "Enter and fight the Boss",
           "next": "victory",
           "combat": true,
-          "enemies": [{ "id": "slithering_snake", "waves": 1 }],
+          "enemies": [
+            { "id": "king_pythons_shield", "waves": 1 },
+            { "id": "king_pythons", "waves": 1 }
+          ],
           "message": ""
         }
       ]
