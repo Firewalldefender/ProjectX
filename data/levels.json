@@ -3,24 +3,24 @@
     {
       "id": "intro",
       "name": "Deepest Dungeon Stall",
-      "description": "You wake up in a deep dark cell under the palace of King  Python. He threw you in the dungeon because you mocked the Python language. Your mission is to escape, but beware dangers await you everywhere !",
+      "description": "You wake up in a deep dark cell under the palace of [yellow]King Python[/yellow]. He threw you in the dungeon because you mocked the Python language. Your mission is to escape, but beware dangers await you everywhere!",
       "choices": [
         {
           "text": "Leave the cell",
           "next": "level2",
           "combat": true,
           "enemies": [{ "id": "slithering_snake", "waves": 1 }],
-          "message": "You step out of the cell"
+          "message": "You step out of the cell..."
         }
       ]
     },
     {
       "id": "level2",
       "name": "The Coldblooded Hatchery",
-      "description": "You finally made it out of the dark cell. You look around in a dim light and cold environment. As you go forward, you notice eggshells. Welcome in the 'The Coldblooded Hatchery'. By mistake, you step on an egg and a big snake appears.",
+      "description": "You finally made it out of the dark cell. You look around in a dim light and cold environment. As you go forward, you notice eggshells. Welcome in [green]The Coldblooded Hatchery[/green]. By mistake, you step on an egg and a big snake appears.",
       "choices": [
         {
-          "text": "Hide from it\n",
+          "text": "Hide from it",
           "next": "level3",
           "combat": true,
           "enemies": [
@@ -28,62 +28,62 @@
             { "id": "warrior_worm", "waves": 1 },
             { "id": "slithering_snake", "waves": 1 }
           ],
-          "message": "You hid from the CreepingCobra, but smaller snakes appeared. You killed them succesfully!"
+          "message": "You hid from the [red]Creeping Cobra[/red], but smaller snakes appeared. You killed them successfully!"
         },
         {
           "text": "Fight it",
           "next": "level3",
           "combat": true,
           "enemies": [{ "id": "creeping_cobra", "waves": 1 }],
-          "message": "You took the chance and killed the CreepingCobra."
+          "message": "You took the chance and killed the [red]Creeping Cobra[/red]."
         }
       ]
     },
     {
       "id": "level3",
       "name": "The Poisonous Pathways",
-      "description": "The hatchery stays behind, but the danger only comes closer. With a pungent smell in the air and statues of cobras, you know you've reached 'The Poisonous Pathways'. You Notice 3 Entrances...",
+      "description": "The hatchery stays behind, but the danger only comes closer. With a pungent smell in the air and statues of cobras, you know you've reached [green]The Poisonous Pathways[/green]. You notice 3 entrances...",
       "choices": [
         {
-          "text": "The first Entrance, a smaller hole with a damaged Door.\n",
+          "text": "The first entrance, a smaller hole with a damaged door.",
           "next": "level4",
           "combat": true,
           "enemies": [
             { "id": "pyro_python", "waves": 2 },
             { "id": "creeping_cobra", "waves": 1 }
           ],
-          "message": "You took the first Entrance and successfully killed all enemies."
+          "message": "You took the first entrance and successfully killed all enemies."
         },
         {
-          "text": "The second Entrance is a big archway with no door. You hear a mysterious noise\n",
+          "text": "The second entrance is a big archway with no door. You hear a mysterious noise...",
           "next": "level4",
           "combat": false,
           "enemies": [],
-          "message": "You took the second Entrance, it wa a trap..."
+          "message": "You took the second entrance, it was a trap..."
         },
         {
-          "text": "The third Entrance, a normal door with a golden knob.",
+          "text": "The third entrance, a normal door with a [yellow]golden[/yellow] knob.",
           "next": "level4",
           "combat": true,
           "enemies": [
             { "id": "pyro_python", "waves": 1 },
             { "id": "king_pythons_guard", "waves": 1 }
           ],
-          "message": "You took the third Entrance, met KingPython's Guard and defeated him"
+          "message": "You took the third entrance, met [red]King Python's Guard[/red] and defeated him."
         }
       ]
     },
     {
       "id": "level4",
       "name": "The Constricting Entrance",
-      "description": "You made it through the poisonous pathways and finally found 'The Constricting Entrance', which directly leads you to KING PYTHON.",
+      "description": "You made it through [green]The Poisonous Pathways[/green] and finally found [green]The Constricting Entrance[/green], which directly leads you to [yellow]KING PYTHON[/yellow].",
       "choices": [
         {
           "text": "Enter and fight the Boss",
           "next": "victory",
           "combat": true,
           "enemies": [{ "id": "slithering_snake", "waves": 1 }],
-          "message": " "
+          "message": ""
         }
       ]
     }

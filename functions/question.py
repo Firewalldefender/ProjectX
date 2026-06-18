@@ -1,5 +1,3 @@
-from rich import print
-
 class Question:
     def __init__(self, id, difficulty, question, options, answer):
         self.id = id
@@ -9,7 +7,8 @@ class Question:
         self.answer = answer
 
     def display(self):
-        print(self.question)
+        string = self.question + "\n"
         labels = ["A", "B", "C", "D"]
-        for i, q in enumerate(self.options):
-            print(f"{labels[i]} {q}", end="\t")
+        for i, opt in enumerate(self.options):
+            string += f"{labels[i]} {opt}\n"
+        return string
