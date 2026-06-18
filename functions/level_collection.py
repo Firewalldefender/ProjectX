@@ -1,4 +1,5 @@
 import json
+
 from functions.level import Level
 
 

@@ -1,6 +1,3 @@
-from rich import print
-
-
 class Level:
     def __init__(self, id, name, description, choices):
         self.id = id

@@ -1,14 +1,16 @@
-from functions.player import Player
-from functions.enemy import Enemy
-from functions.question import Question
-from functions.question_collection import QuestionCollection
+import copy
+import time
+
 from rich.console import Console
 from rich.layout import Layout
 from rich.panel import Panel
 from rich.prompt import Prompt
 from rich.text import Text
-import copy
-import time
+
+from functions.enemy import Enemy
+from functions.player import Player
+from functions.question import Question
+from functions.question_collection import QuestionCollection
 
 console = Console()
 

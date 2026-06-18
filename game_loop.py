@@ -1,16 +1,71 @@
-from time import sleep
+import random
+import time
+
+from rich import box
 from rich.align import Align
 from rich.console import Console
+from rich.live import Live
 from rich.panel import Panel
 from rich.prompt import Prompt
+from rich.rule import Rule
+from rich.text import Text
+
 from functions.combat import Combat
 from functions.enemy_collection import EnemyCollection
+from functions.level_collection import LevelCollection
 from functions.player import Player
 from functions.question_collection import QuestionCollection
-from functions.level_collection import LevelCollection
-from rich import print
 
 console = Console(highlight=False)
+
+
+# UI helpers
+def slow_print(text: str):
+    text_object = Text.from_markup(text)
+    placeholder = Panel("")
+    with Live(placeholder, console=console, refresh_per_second=20) as live:
+        current_text = Text.from_markup("")
+        for c in text_object:
+            current_text += c
+            live.update(Panel(current_text, expand=False))
+            time.sleep(random.uniform(0.025, 0.075))
+
+
+def play_animation(animation: list[str], loops: int, speed: float = 0.2):
+    with Live(auto_refresh=False) as live:
+        for i in range(loops):
+            for frame in animation:
+                centered_frame = Align.center(frame, vertical="middle")
+                panel = Panel(centered_frame, box=box.MINIMAL)
+                live.update(panel, refresh=True)
+                # animation speed
+                time.sleep(speed)
+
+
+ANIMATION_1 = [
+    r"""
+     O /
+    /|
+    / \
+    """,
+    r"""
+    \ O /
+     \|/
+      |
+     / \
+    """,
+    r"""
+     O
+    /|\
+     |
+    / \
+    """,
+    r"""
+    \O
+     |\
+    / \
+    """,
+]
 
 
 class Game:
@@ -28,10 +83,24 @@ class Game:
         while self.current_level not in ("victory", "defeat"):
             self.run_level(self.current_level)
         if self.current_level == "victory":
-            print("YOU WIN")
+            console.clear()
+            console.print(
+                Align(
+                    r"""
+ __     ______  _    _  __          _______ _   _ 
+ \ \   / / __ \| |  | | \ \        / /_   _| \ | |
+  \ \_/ / |  | | |  | |  \ \  /\  / /  | | |  \| |
+   \   /| |  | | |  | |   \ \/  \/ /   | | | . ` |
+    | | | |__| | |__| |    \  /\  /   _| |_| |\  |
+    |_|  \____/ \____/      \/  \/   |_____|_| \_|
+                    """,
+                    align="center",
+                )
+            )
+            play_animation(ANIMATION_1, 5)
         else:
             console.clear()
-            print(
+            console.print(
                 Align(
                     r"""[red]
   Y     __     ______  _    _   _____  _____ ______ _____       Y
@@ -40,7 +109,7 @@ class Game:
  \ \      \   /| |  | | |  | | | |  | | | | |  __| | |  | |    / /
  / /       | | | |__| | |__| | | |__| |_| |_| |____| |__| |    \ \
 (_/        |_|  \____/ \____/  |_____/|_____|______|_____/      \_)
-                """,
+                    """,
                     align="center",
                 )
             )
@@ -52,25 +121,20 @@ class Game:
 
     def run_level(self, level_id: str):
         level = self.levels.get(level_id)
-        # layout = Layout()
-        # layout.split(
-        #     Layout(
-        #         " ", name="margin", size=2
-        #     ),  # without margin top border gets cut off
-        #     Layout(name="story_text", ratio=2),
-        #     Layout(name="choices", ratio=1),
-        # )
-        console.print(Panel(level.display()))
-        choices_string = ""
+        console.print(
+            Rule(
+                title=f"[bright_black]{level.name}[/bright_black]", style="bright_black"
+            )
+        )
+        slow_print(level.display())
         choices_labels = []
         for i, c in enumerate(level.choices):
-            choices_string += f"{i + 1} {c['text']}"
+            console.print(
+                Panel(f"[bold cyan]{i + 1}[/bold cyan] {c['text']}", expand=False),
+                end=" ",
+            )
             choices_labels.append(str(i + 1))
-        # layout["choices"].update(choices_string)
-        console.print(Panel(choices_string))
-        # TODO input validation
         print()
-        # player_choice = int(input("Your choice: ")) - 1
 
         player_choice = (
             int(Prompt.ask("Your choice", choices=choices_labels, case_sensitive=False))
@@ -98,6 +162,6 @@ class Game:
                 return
 
         self.current_level = choice["next"]
-        console.print(Panel(choice["message"]))
-        sleep(3)
+        slow_print(choice["message"])
+        time.sleep(3)
         console.clear()

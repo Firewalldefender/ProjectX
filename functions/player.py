@@ -6,7 +6,7 @@ class Player:
         self.attack = 10
 
     def take_damage(self, damage):
-        self.health -= damage
+        self.health = max(0, self.health - damage)
 
     def heal(self, amount):
         self.health += amount
