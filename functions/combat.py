@@ -237,6 +237,8 @@ class Combat:
                 info_text = f"✅ Correct! You deal {current_enemy.attack} damage to {current_enemy.name}!"
                 result_text = f"[bold green]✅ Correct! You deal {current_enemy.attack} damage![/bold green]"
             else:
+                if current_enemy.id == "":
+                    pass
                 self.player.take_damage(current_enemy.attack)
                 info_text = f"❌ Wrong! {current_enemy.name} deals {current_enemy.attack} damage to you!"
                 result_text = f"[bold red]❌ Wrong! {current_enemy.name} deals {current_enemy.attack} damage![/bold red]"
