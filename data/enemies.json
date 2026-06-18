@@ -34,6 +34,20 @@
       "health": 100,
       "difficulty": "hard",
       "attack": 25
+    },
+    {
+      "id": "king_pythons_shield",
+      "name": "King Python's Shield",
+      "health": 75,
+      "difficulty": "medium",
+      "attack": 25
+    },
+    {
+      "id": "king_pythons",
+      "name": "King Python",
+      "health": 100,
+      "difficulty": "hard",
+      "attack": 25
     }
   ]
 }
