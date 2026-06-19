@@ -81,6 +81,8 @@ class Game:
             # TODO input validation
             player_name = input("What is your name?: ")
             self.player.name = player_name
+            if player_name.lower() == "kevin":
+                self.player.name = "[#ff0000]M[/#ff0000][#ffaa00]E[/#ffaa00][#aaff00]G[/#aaff00][#00ff00]A[/#00ff00] [#00ffaa]K[/#00ffaa][#00aaff]e[/#00aaff][#0000ff]v[/#0000ff][#aa00ff]i[/#aa00ff][#ff00aa]n[/#ff00aa] 🦀"
             self.current_level = "intro"
             self.player.heal(100)
             self.question_collection.used_questions = set()
