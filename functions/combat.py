@@ -1,6 +1,7 @@
 import copy
 import time
 
+from rich.align import Align
 from rich.console import Console
 from rich.layout import Layout
 from rich.panel import Panel
@@ -114,13 +115,17 @@ class Combat:
         labels = ["A", "B", "C", "D"]
         options_text = ""
         for i, opt in enumerate(question.options):
-            options_text += f"  [bold cyan]{labels[i]}[/bold cyan]  {opt}\n"
+            options_text += f"[bold cyan]{labels[i]}[/bold cyan]  {opt}\n"
+
+        content = f"{question.question}\n\n{options_text}"
+        text = Text.from_markup(content)
+        aligned = Align(text, "left")
 
         return Panel(
-            f"  {question.question}\n\n{options_text}",
+            aligned,
             title="[bold cyan]❓ Question[/bold cyan]",
             border_style="cyan",
-            padding=(1, 2),
+            padding=(1, 4),
         )
 
     def print_combat_panel(
