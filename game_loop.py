@@ -77,16 +77,22 @@ class Game:
         self.current_level = "intro"
 
     def start(self):
-        # TODO input validation
-        player_name = input("What is your name?: ")
-        self.player.name = player_name
-        while self.current_level not in ("victory", "defeat"):
-            self.run_level(self.current_level)
-        if self.current_level == "victory":
-            console.clear()
-            console.print(
-                Align(
-                    r"""
+        while True:
+            # TODO input validation
+            player_name = input("What is your name?: ")
+            self.player.name = player_name
+            self.current_level = "intro"
+            self.player.heal(100)
+            self.question_collection.used_questions = set()
+
+            while self.current_level not in ("victory", "defeat"):
+                self.run_level(self.current_level)
+
+            if self.current_level == "victory":
+                console.clear()
+                console.print(
+                    Align(
+                        r"""
  __     ______  _    _  __          _______ _   _ 
  \ \   / / __ \| |  | | \ \        / /_   _| \ | |
   \ \_/ / |  | | |  | |  \ \  /\  / /  | | |  \| |
@@ -94,32 +100,28 @@ class Game:
     | | | |__| | |__| |    \  /\  /   _| |_| |\  |
     |_|  \____/ \____/      \/  \/   |_____|_| \_|
                     """,
-                    align="center",
+                        align="center",
+                    )
                 )
-            )
-            play_animation(ANIMATION_1, 5)
-        else:
-            console.clear()
-            console.print(
-                Align(
-                    r"""[red]
+                play_animation(ANIMATION_1, 5)
+                break
+            else:
+                console.clear()
+                console.print(
+                    Align(
+                        r"""[red]
   Y     __     ______  _    _   _____  _____ ______ _____       Y
  ( )    \ \   / / __ \| |  | | |  __ \|_   _|  ____|  __ \     ( )
  / /     \ \_/ / |  | | |  | | | |  | | | | | |__  | |  | |    \ \
  \ \      \   /| |  | | |  | | | |  | | | | |  __| | |  | |    / /
  / /       | | | |__| | |__| | | |__| |_| |_| |____| |__| |    \ \
 (_/        |_|  \____/ \____/  |_____/|_____|______|_____/      \_)
-                    """,
-                    align="center",
+                        """,
+                        align="center",
+                    )
                 )
-            )
-            # restart
-            self.current_level = "intro"
-            self.player.heal(100)
-            self.question_collection.used_questions = set()
-            time.sleep(3)
-            console.clear()
-            self.start()
+                time.sleep(3)
+                console.clear()
 
     def run_level(self, level_id: str):
         level = self.levels.get(level_id)
