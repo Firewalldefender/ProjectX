@@ -134,7 +134,6 @@ class Combat:
         enemies: list[Enemy],
         question: Question,
         info_text: str = "",
-        result: str = "",
     ):
         # console.clear()
 
@@ -186,11 +185,6 @@ class Combat:
 
         console.print(layout)
 
-        # Print result message (correct/wrong) under combat panel
-        # if result:
-        #     console.print()
-        #     console.print(result)
-
     def run_combat(self):
         # Make copy of enemies so we don't have to worry about resetting them
         active_enemies = [copy.deepcopy(e) for e in self.enemies]
@@ -216,7 +210,6 @@ class Combat:
                     active_enemies,
                     question,
                     info_text="✨ All enemies defeated! ✨",
-                    result="[bold green]✨ Victory! ✨[/bold green]",
                 )
                 return True
 
@@ -227,7 +220,6 @@ class Combat:
                     active_enemies,
                     question,
                     info_text=f"💀 You were defeated by {active[0].name}!",
-                    result="[bold red on white]💀 YOU DIED 💀[/bold red on white]",
                 )
                 return False
 
@@ -239,17 +231,14 @@ class Combat:
                 "Your answer", choices=["A", "B", "C", "D"], case_sensitive=False
             )
 
-            result_text = ""
             if labels.get(answer) == question.answer:
                 current_enemy.take_damage(current_enemy.attack)
                 info_text = f"✅ Correct! You deal {current_enemy.attack} damage to {current_enemy.name}!"
-                result_text = f"[bold green]✅ Correct! You deal {current_enemy.attack} damage![/bold green]"
             else:
                 if current_enemy.id == "king_pythons_shield":
                     current_enemy.reset()
                 self.player.take_damage(current_enemy.attack)
                 info_text = f"❌ Wrong! {current_enemy.name} deals {current_enemy.attack} damage to you!"
-                result_text = f"[bold red]❌ Wrong! {current_enemy.name} deals {current_enemy.attack} damage![/bold red]"
 
             # Check if all enemies are dead before loading new question
             active = [e for e in active_enemies if e.is_active()]
@@ -273,7 +262,6 @@ class Combat:
                 active_enemies,
                 question,
                 info_text=info_text,
-                result=result_text,
             )
 
             time.sleep(1.5)
