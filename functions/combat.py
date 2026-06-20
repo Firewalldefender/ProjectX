@@ -1,5 +1,4 @@
 import copy
-import time
 
 from rich.align import Align
 from rich.console import Console
@@ -90,7 +89,7 @@ class Combat:
             if enemy.waves > 1:
                 enemy_name = f"  [bold white]{enemy.waves}x[/bold white]" + enemy_name
             lines.append(
-                f"{enemy_name}"
+                f"{enemy_name}\n"
                 f"  HP: {bar}\n"
                 f"  [dim]{enemy.health}/{enemy.max_health}[/dim]\n"
                 f"  Attack: {enemy.attack}"
@@ -102,6 +101,7 @@ class Combat:
                 Text("No enemies remaining", style="dim"),
                 title="[bold red]Enemies[/bold red]",
                 border_style="red",
+                padding=(1, 2),
             )
 
         return Panel(
@@ -176,55 +176,33 @@ class Combat:
         else:
             layout["question"].update(
                 Panel(
-                    "✨ All enemies defeated! ✨",
-                    title="[bold green]Victory[/bold green]",
-                    border_style="green",
-                    padding=(1, 2),
+                    "",
+                    title="[bold cyan]❓ Question[/bold cyan]",
+                    border_style="cyan",
+                    padding=(1, 4),
                 )
             )
 
         console.print(layout)
 
     def run_combat(self):
-        # Make copy of enemies so we don't have to worry about resetting them
-        active_enemies = [copy.deepcopy(e) for e in self.enemies]
-        active_enemies = [e for e in active_enemies if e.is_active()]
-
+        labels = {"A": 0, "B": 1, "C": 2, "D": 3}
         info_text = "⚔ Battle begins!"
 
-        # Load question and mark used
-        question = self.question_collection.get_question(active_enemies[0].difficulty)
-        self.question_collection.mark_used(question.id)
-
-        # Create combat panel
-        self.print_combat_panel(self.player, active_enemies, question, info_text)
-
-        labels = {"A": 0, "B": 1, "C": 2, "D": 3}
+        # Make copy of enemies so we don't have to worry about resetting them
+        active_enemies = [copy.deepcopy(e) for e in self.enemies]
 
         while True:
-            active = [e for e in active_enemies if e.is_active()]
-            if not active:
-                # Extra victory combat panel after defeating all enemies, could be removed
-                self.print_combat_panel(
-                    self.player,
-                    active_enemies,
-                    question,
-                    info_text="✨ All enemies defeated! ✨",
-                )
-                return True
+            active_enemies = [e for e in active_enemies if e.is_active()]
 
-            if not self.player.is_alive():
-                # Extra combat panel on death, could be removed
-                self.print_combat_panel(
-                    self.player,
-                    active_enemies,
-                    question,
-                    info_text=f"💀 You were defeated by {active[0].name}!",
-                )
-                return False
+            current_enemy = active_enemies[0]
 
-            # Get next enemy
-            current_enemy = active[0]
+            # Load question and mark used
+            question = self.question_collection.get_question(current_enemy.difficulty)
+            self.question_collection.mark_used(question.id)
+
+            # Create combat panel
+            self.print_combat_panel(self.player, active_enemies, question, info_text)
 
             # Print prompt below the combat panel
             answer = Prompt.ask(
@@ -240,9 +218,19 @@ class Combat:
                 self.player.take_damage(current_enemy.attack)
                 info_text = f"❌ Wrong! {current_enemy.name} deals {current_enemy.attack} damage to you!"
 
+            if not self.player.is_alive():
+                # Extra combat panel on death, could be removed
+                self.print_combat_panel(
+                    self.player,
+                    active_enemies,
+                    question=None,
+                    info_text=f"💀 You were defeated by {current_enemy.name}!",
+                )
+                return False
+
             # Check if all enemies are dead before loading new question
-            active = [e for e in active_enemies if e.is_active()]
-            if not active:
+            active_enemies = [e for e in active_enemies if e.is_active()]
+            if not active_enemies:
                 # Extra victory combat panel after defeating all enemies, could be removed
                 self.print_combat_panel(
                     self.player,
@@ -251,17 +239,3 @@ class Combat:
                     info_text="✨ All enemies defeated! ✨",
                 )
                 return True
-
-            # Get new question and mark used
-            question = self.question_collection.get_question(current_enemy.difficulty)
-            self.question_collection.mark_used(question.id)
-
-            # Next combat panel with result from previous
-            self.print_combat_panel(
-                self.player,
-                active_enemies,
-                question,
-                info_text=info_text,
-            )
-
-            time.sleep(1.5)
