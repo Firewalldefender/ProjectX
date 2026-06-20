@@ -7,7 +7,7 @@ from rich.console import Console
 from rich.control import Control
 from rich.live import Live
 from rich.panel import Panel
-from rich.prompt import Prompt
+from rich.prompt import Confirm, Prompt
 from rich.rule import Rule
 from rich.text import Text
 
@@ -129,6 +129,8 @@ class Game:
                     )
                 )
                 time.sleep(3)
+                if not Confirm.ask("Do you want to try again?"):
+                    break
 
     def run_level(self, level_id: str):
         level = self.levels.get(level_id)
