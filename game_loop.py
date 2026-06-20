@@ -4,6 +4,7 @@ import time
 from rich import box
 from rich.align import Align
 from rich.console import Console
+from rich.control import Control
 from rich.live import Live
 from rich.panel import Panel
 from rich.prompt import Prompt
@@ -78,7 +79,8 @@ class Game:
 
     def start(self):
         while True:
-            # TODO input validation
+            console.print("\n" * console.height)
+            console.print(Control.home())
             player_name = input("What is your name?: ")
             self.player.name = player_name
             if player_name.lower() == "kevin":
@@ -88,10 +90,13 @@ class Game:
             self.question_collection.used_questions = set()
 
             while self.current_level not in ("victory", "defeat"):
+                console.print("\n" * console.height)
+                console.print(Control.home())
                 self.run_level(self.current_level)
 
             if self.current_level == "victory":
-                console.clear()
+                console.print("\n" * console.height)
+                console.print(Control.home())
                 console.print(
                     Align(
                         r"""
@@ -108,7 +113,8 @@ class Game:
                 play_animation(ANIMATION_1, 5)
                 break
             else:
-                console.clear()
+                console.print("\n" * console.height)
+                console.print(Control.home())
                 console.print(
                     Align(
                         r"""[red]
@@ -123,7 +129,6 @@ class Game:
                     )
                 )
                 time.sleep(3)
-                console.clear()
 
     def run_level(self, level_id: str):
         level = self.levels.get(level_id)
@@ -170,4 +175,3 @@ class Game:
         self.current_level = choice["next"]
         slow_print(choice["message"])
         time.sleep(3)
-        console.clear()
