@@ -1,10 +1,11 @@
 import copy
+from time import sleep
 
-from rich.align import Align
-from rich.console import Console
-from rich.layout import Layout
+from rich.console import Console, Group
+from rich.control import Control
 from rich.panel import Panel
 from rich.prompt import Prompt
+from rich.table import Table
 from rich.text import Text
 
 from functions.enemy import Enemy
@@ -113,16 +114,18 @@ class Combat:
 
     def render_question_panel(self, question: Question):
         labels = ["A", "B", "C", "D"]
-        options_text = ""
-        for i, opt in enumerate(question.options):
-            options_text += f"[bold cyan]{labels[i]}[/bold cyan]  {opt}\n"
 
-        content = f"{question.question}\n\n{options_text}"
-        text = Text.from_markup(content)
-        aligned = Align(text, "left")
+        table_layout = Table.grid(expand=False, padding=1)
+        table_layout.add_column(ratio=1)
+        table_layout.add_column(ratio=1)
+
+        for i, opt in enumerate(question.options):
+            table_layout.add_row(f"[bold cyan]{labels[i]}[/bold cyan]", f"{opt}")
+
+        layout_group = Group(f"{question.question}", "", table_layout)
 
         return Panel(
-            aligned,
+            layout_group,
             title="[bold cyan]❓ Question[/bold cyan]",
             border_style="cyan",
             padding=(1, 4),
@@ -134,60 +137,56 @@ class Combat:
         enemies: list[Enemy],
         question: Question,
         info_text: str = "",
+        explanation: str = "",
     ):
-        # console.clear()
 
-        # Define combat panel layout
-        layout = Layout()
-        layout.split(
-            Layout(
-                " ", name="margin", size=1
-            ),  # without margin top border gets cut off
-            Layout(name="info_text", size=3),
-            Layout(name="main", ratio=1),
+        table_layout = Table.grid(expand=False)
+        table_layout.add_column(ratio=1)
+        table_layout.add_column(ratio=1)
+        table_layout.add_column(ratio=1)
+
+        table_layout.add_row(
+            self.render_player_panel(player),
+            self.render_enemy_panel(enemies),
+            self.render_question_panel(question)
+            if question
+            else Panel(
+                "",
+                title="[bold cyan]❓ Question[/bold cyan]",
+                border_style="cyan",
+                padding=(1, 4),
+            ),
         )
 
-        layout["main"].split_row(
-            Layout(name="player"),
-            Layout(name="enemy"),
-            Layout(name="question"),
-        )
-
-        # Only show info text if there is content
-        if info_text:
-            layout["info_text"].update(
+        ui_elements = [
+            "",  # Margin top
+            Panel(
+                Text(info_text, style="italic yellow"),
+                title="[bold red]COMBAT[/bold red]",
+                border_style="red",
+                padding=(0, 2),
+            ),
+        ]
+        if explanation:
+            ui_elements.append(
                 Panel(
-                    Text(info_text, style="italic yellow"),
-                    title="[bold red]COMBAT[/bold red]",
-                    border_style="red",
+                    explanation,
+                    border_style="cyan",
                     padding=(0, 2),
                 )
             )
-        else:
-            layout["info_text"].update(Layout())  # reserve space
-
-        # get content for player and enemy panels
-        layout["player"].update(self.render_player_panel(player))
-        layout["enemy"].update(self.render_enemy_panel(enemies))
-
-        # get content for question panel
-        if question:
-            layout["question"].update(self.render_question_panel(question))
-        else:
-            layout["question"].update(
-                Panel(
-                    "",
-                    title="[bold cyan]❓ Question[/bold cyan]",
-                    border_style="cyan",
-                    padding=(1, 4),
-                )
-            )
-
-        console.print(layout)
+        ui_elements.extend(
+            [
+                "",  # Spacer
+                table_layout,
+            ]
+        )
+        console.print(Group(*ui_elements))
 
     def run_combat(self):
         labels = {"A": 0, "B": 1, "C": 2, "D": 3}
         info_text = "⚔ Battle begins!"
+        explanation = ""
 
         # Make copy of enemies so we don't have to worry about resetting them
         active_enemies = [copy.deepcopy(e) for e in self.enemies]
@@ -202,7 +201,11 @@ class Combat:
             self.question_collection.mark_used(question.id)
 
             # Create combat panel
-            self.print_combat_panel(self.player, active_enemies, question, info_text)
+            console.print("\n" * console.height)
+            console.print(Control.home())
+            self.print_combat_panel(
+                self.player, active_enemies, question, info_text, explanation
+            )
 
             # Print prompt below the combat panel
             answer = Prompt.ask(
@@ -218,24 +221,33 @@ class Combat:
                 self.player.take_damage(current_enemy.attack)
                 info_text = f"❌ Wrong! {current_enemy.name} deals {current_enemy.attack} damage to you!"
 
+            explanation = "💡 " + question.explanation
+
             if not self.player.is_alive():
                 # Extra combat panel on death, could be removed
+                console.print("\n" * console.height)
+                console.print(Control.home())
                 self.print_combat_panel(
                     self.player,
                     active_enemies,
                     question=None,
                     info_text=f"💀 You were defeated by {current_enemy.name}!",
+                    explanation=explanation,
                 )
+                sleep(3)
                 return False
 
             # Check if all enemies are dead before loading new question
             active_enemies = [e for e in active_enemies if e.is_active()]
             if not active_enemies:
                 # Extra victory combat panel after defeating all enemies, could be removed
+                console.print("\n" * console.height)
+                console.print(Control.home())
                 self.print_combat_panel(
                     self.player,
                     active_enemies,
                     question=None,
                     info_text="✨ All enemies defeated! ✨",
+                    explanation=explanation,
                 )
                 return True

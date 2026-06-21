@@ -1,4 +1,3 @@
-import random
 import time
 
 from rich import box
@@ -29,7 +28,7 @@ def slow_print(text: str):
         for c in text_object:
             current_text += c
             live.update(Panel(current_text, expand=False))
-            time.sleep(random.uniform(0.025, 0.075))
+            time.sleep(0.05)
 
 
 def play_animation(animation: list[str], loops: int, speed: float = 0.2):
@@ -176,4 +175,5 @@ class Game:
 
         self.current_level = choice["next"]
         slow_print(choice["message"])
-        time.sleep(3)
+        # time.sleep(3)
+        input("Continue...")
