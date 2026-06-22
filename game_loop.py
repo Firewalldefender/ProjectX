@@ -175,5 +175,4 @@ class Game:
 
         self.current_level = choice["next"]
         slow_print(choice["message"])
-        # time.sleep(3)
-        input("Continue...")
+        time.sleep(3)
