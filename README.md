@@ -16,20 +16,26 @@ This was made as a small cooperative Python learning project.
 
 ## Installation
 
-1. **Create a virtual environment:**
+1. **Clone repository:**
+
+   ```bash
+   git clone https://github.com/Firewalldefender/ProjectX.git
+   ```
+
+2. **Create a virtual environment:**
 
    ```bash
    python3 -m venv .venv
    source .venv/bin/activate
    ```
 
-2. **Install dependencies:**
+3. **Install dependencies:**
 
    ```bash
    pip install -r requirements.txt
    ```
 
-3. **Run the game:**
+4. **Run the game:**
 
    ```bash
    python3 main.py
