@@ -20,6 +20,7 @@ class QuestionCollection:
                 question=q["question"],
                 options=q["options"],
                 answer=q["answer"],
+                explanation=q["explanation"],
             )
             questions.append(q)
         return questions
